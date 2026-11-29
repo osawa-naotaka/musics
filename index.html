@@ -157,8 +157,15 @@
         }
 
         /* about me */
-        .about-me p {
-            margin-block: 1rlh;
+        .about-me {
+            columns: 2 20rem;
+            column-gap: 2rem;
+        }
+        .about-me > header {
+            column-span: all;
+        }
+        .about-me > p + p {
+            margin-block-start: 1rlh;
         }
 
         /* ページフッター */
