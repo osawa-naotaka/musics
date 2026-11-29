@@ -35,6 +35,7 @@
         :root {
             --background-color: #f0f0f0;
             --background-color-dark: #e0e0e0;
+            --background-color-header: #f0f0f0c0;
             --accent-color: #d7003a;
             --main-color: #303030;
             --main-color-dim: #303030f0;
@@ -51,11 +52,11 @@
         }
 
         /* ページコンテナ */
-        main, aside, .page-header {
+        main, aside {
             padding-inline: 1rem;
             padding-block: 2rlh;
         }
-        main, .page-header {
+        main {
             background-color: var(--background-color);
         }
         aside {
@@ -108,11 +109,24 @@
         } 
 
         /* ページヘッダー */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+
+            padding-inline: 1rem;
+            background-color: var(--background-color-header);
+            font-weight: bold;
+        }
         .page-header h1 {
-            font-size: 7rem;
+            font-size: 2rem;
         }
         .page-header h1 em {
             color: var(--accent-color);
+        }
+        .page-header nav ul {
+            display: flex;
+            gap: 1.5rem;
         }
         .page-header nav li:hover {
             border-bottom: 2px solid var(--main-color-dim);
