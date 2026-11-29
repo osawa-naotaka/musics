@@ -42,6 +42,7 @@
             --shadow-color: #000000;
 
             --max-content-width: 1200px;
+            --header-height: 2rlh;
         }
 
         /* 全体的な設定 */
@@ -67,6 +68,7 @@
         section {
             max-width: var(--max-content-width);
             margin-inline: auto;
+            scroll-margin-block-start: var(--header-height);
         }
         section > header {
             margin-block-end: 1rlh;
@@ -117,6 +119,10 @@
             padding-inline: 1rem;
             background-color: var(--background-color-header);
             font-weight: bold;
+
+            position: sticky;
+            top: 0;
+            height: var(--header-height);
         }
         .page-header h1 {
             font-size: 2rem;
