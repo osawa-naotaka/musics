@@ -43,6 +43,9 @@
 
             --max-content-width: 1200px;
             --header-height: 2rlh;
+
+            --max-num-column: 3;
+            --grid-column-width: calc(var(--max-content-width) / (var(--max-num-column) + 1));
         }
 
         /* 全体的な設定 */
@@ -159,7 +162,7 @@
         /* カードコンテナ */
         .card-container {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-columns: repeat(auto-fill, minmax(var(--grid-column-width), 1fr));
             gap: 3rem 1rem;
         }
 
