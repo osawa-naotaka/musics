@@ -112,6 +112,22 @@
         .site-name-2 {
             bottom: 2rem;
         } 
+        .site-name-1 {
+            animation: sitename forwards 1s 0.5s ease-in;
+            transform: translateY(32px);
+            opacity: 0;
+        }
+        .site-name-2 {
+            animation: sitename forwards 1s 1.5s ease-in;
+            transform: translateY(32px);
+            opacity: 0;
+        }
+        @keyframes sitename {
+            100% {
+                transform: translateY(0px);
+                opacity: 1;
+            }
+        }
 
         /* ページヘッダー */
         .page-header {
