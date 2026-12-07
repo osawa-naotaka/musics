@@ -200,6 +200,39 @@
             content: " / ";
         }
 
+        /* filter */
+        .music-filters {
+            display: flex;
+            column-gap: 1rem;
+            row-gap: 0.5rem;
+        }
+        .music-filters > legend,
+        .music-filters > label > input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        .music-filters > label {
+            font-weight: bold;
+            border: 1px solid var(--main-color);
+            border-radius: 4px;
+            cursor: pointer;
+
+            padding-inline: 0.5rem;
+            min-width: 4rem;
+            text-align: center;
+
+            transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+        }
+        .music-filters > label:has(input:checked) {
+            background-color: var(--accent-color);
+            color: var(--background-color);
+            border: 1px solid var(--accent-color);
+        }
+
         /* カードコンテナ */
         .card-container {
             display: grid;
@@ -257,6 +290,35 @@
             <header>
                 <h2>music videos.</h2>
             </header>
+
+            <fieldset class="music-filters">
+                <legend>フィルター</legend>
+                <label>
+                    <input type="radio" name="filter" id="all">
+                    <span>全て</span>
+                </label>
+                <label>
+                    <input type="radio" name="filter" id="town">
+                    <span>街</span>
+                </label>
+                <label>
+                    <input type="radio" name="filter" id="railroad">
+                    <span>鉄道</span>
+                </label>
+                <label>
+                    <input type="radio" name="filter" id="landscape">
+                    <span>風景</span>
+                </label>
+                <label>
+                    <input type="radio" name="filter" id="weather">
+                    <span>天気</span>
+                </label>
+                <label>
+                    <input type="radio" name="filter" id="recommended" checked>
+                    <span>おすすめ</span>
+                </label>
+            </fieldset>
+
             <ul class="card-container">
                 <li class="card">
                     <figure>
