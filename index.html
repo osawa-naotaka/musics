@@ -245,6 +245,23 @@
             gap: 3rem 1rem;
         }
 
+        /* タグによるフィルタリング */
+        .card {
+            display: none;
+        }
+
+        .music-videos:has( #all:checked ) .card {
+            display: block;
+        }
+        .music-videos:has( #recommended:checked ) .card:has( .tags .recommended ),
+        .music-videos:has( #town:checked ) .card:has( .tags .town ),
+        .music-videos:has( #railroad:checked ) .card:has( .tags .railroad ),
+        .music-videos:has( #landscape:checked ) .card:has( .tags .landscape ),
+        .music-videos:has( #weather:checked ) .card:has( .tags .weather )
+        {
+            display: block;
+        }
+
         /* about me */
         .about-me {
             columns: 2 20rem;
@@ -335,6 +352,9 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="town"></span>
+                    </div>
                 </li>
                 <li class="card">
                     <figure>
@@ -346,6 +366,9 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="town"></span>
+                    </div>
                 </li>
                 <li class="card">
                     <figure>
@@ -357,6 +380,10 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="railroad"></span>
+                        <span class="recommended"></span>
+                    </div>
                 </li>
                 <li class="card">
                     <figure>
@@ -368,6 +395,9 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="railroad"></span>
+                    </div>
                 </li>
                 <li class="card">
                     <figure>
@@ -379,6 +409,11 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="recommended"></span>
+                        <span class="landscape"></span>
+                        <span class="town"></span>
+                    </div>
                 </li>
                 <li class="card">
                     <figure>
@@ -390,6 +425,9 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="landscape"></span>
+                    </div>
                 </li>
                 <li class="card">
                     <figure>
@@ -401,6 +439,10 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="landscape"></span>
+                        <span class="recommended"></span>
+                    </div>
                 </li>
                 <li class="card">
                     <figure>
@@ -412,6 +454,10 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="landscape"></span>
+                        <span class="weather"></span>
+                    </div>
                 </li>
                 <li class="card">
                     <figure>
@@ -423,6 +469,9 @@
                             <span class="artist">shoot japan</span>
                         </figcaption>
                     </figure>
+                    <div class="tags">
+                        <span class="landscape"></span>
+                    </div>
                 </li>
             </ul>
         </section>
