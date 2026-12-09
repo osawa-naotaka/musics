@@ -36,6 +36,7 @@
             --background-color: #f0f0f0;
             --background-color-dark: #e0e0e0;
             --background-color-header: #f0f0f0c0;
+            --background-color-player: rgba(0, 0, 0, 60%);
             --accent-color: #d7003a;
             --main-color: #303030;
             --main-color-dim: #303030f0;
@@ -199,6 +200,12 @@
         .card .artist::before {
             content: " / ";
         }
+        .card figure > button {
+            display: block;
+            width: 100%;
+            background: none;
+            cursor: pointer;
+        }
 
         /* filter */
         .music-filters {
@@ -260,6 +267,52 @@
         .music-videos:has( #weather:checked ) .card:has( .tags .weather )
         {
             display: block;
+        }
+
+        /* 動画プレイヤー */
+        .player {
+            --player-bar-height: 2.5rem;
+            background: none;
+            width: min(100%, calc((100svh - var(--player-bar-height)) * 16 / 9));
+            margin: auto;
+            color: var(--background-color);
+        }
+        .player::backdrop {
+            background-color: var(--background-color-player);
+            backdrop-filter: blur(6px);
+        }
+        .player iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+        .player-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            height: var(--player-bar-height);
+            padding-inline: 0.5rem;
+            background-color: var(--main-color);
+        }
+        .player-close {
+            border: 1px solid var(--background-color);
+            border-radius: 4px;
+            padding-inline: 0.5rem;
+            font-weight: bold;
+            color: inherit;
+            background: none;
+            cursor: pointer;
+            transition: color 0.3s, background-color 0.3s, border-color 0.3s;
+        }
+        .player-close:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        .player:popover-open {
+            pointer-events: auto;
+        }
+        :root:has(.player:popover-open) {
+            pointer-events: none;
         }
 
         /* about me */
