@@ -192,6 +192,10 @@
         .page-header nav li:hover {
             border-bottom: 2px solid var(--main-color-dim);
         }
+        .page-header nav a:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
         .page-header nav li::first-letter {
             color: var(--accent-color);
         }
@@ -215,6 +219,11 @@
             width: 100%;
             background: none;
             cursor: pointer;
+        }
+        .card figure > button:focus-visible {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 4px;
+            border-radius: 8px;
         }
 
         /* filter */
@@ -255,6 +264,10 @@
             background-color: var(--accent-color);
             color: var(--background-color);
             border: 1px solid var(--accent-color);
+        }
+        .music-filters > label:has(input:focus-visible) {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
         }
 
         /* カードコンテナ */
@@ -316,7 +329,8 @@
             cursor: pointer;
             transition: color 0.3s, background-color 0.3s, border-color 0.3s;
         }
-        .player-close:hover {
+        .player-close:hover,
+        .player-close:focus-visible {
             background-color: var(--accent-color);
             border-color: var(--accent-color);
         }
